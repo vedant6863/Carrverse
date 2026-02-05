@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+
+<style>
+  /* Center main content and provide a container for car cards */
+  main {
+    min-height: calc(100vh - 80px); /* leave room for fixed header */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 80px;
+  }
+  .box {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 520px;
+    background: var(--bg-white);
+    padding: 16px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(15, 11, 11, 0.998);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+    align-items: start;
+  }
+  /* Make sure existing .card styles work inside */
+  .box .card { margin: 0; }
+</style>
+
+
+
+</head>
+
+
+<body >
+<header class="site-header" id="siteHeader">
+  <div class="nav-container">
+    <div class="brand">
+      <a href="index.html">
+        <img src="photos and logos/car-logo.png" alt="Car Verse Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+        <span class="brand-text">Car Verse</span>
+      </a>
+    </div>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+
+    <nav class="primary" id="primaryNav">
+      <a href="home.html">Home</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="services.html">Services</a>
+      <a href="sell.html">Sell a Car</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="signin.html" class="nav-btn">Sign In</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="filter-bar">
+    <div class="filter-search">
+      <input type="text" id="searchInput" placeholder="Search make, model, or year..." />
+    </div>
+    <div class="filter-controls">
+      <select id="makeFilter">
+        <option value="">All Makes</option>
+        <option>Honda</option>
+        <option>Toyota</option>
+        <option>Ford</option>
+        <option>BMW</option>
+      </select>
+
+      <select id="transFilter">
+        <option value="">Any Transmission</option>
+        <option>Automatic</option>
+        <option>Manual</option>
+        <option>CVT</option>
+      </select>
+
+      <select id="fuelFilter">
+        <option value="">Any Fuel</option>
+        <option>Petrol</option>
+        <option>Diesel</option>
+        <option>Hybrid</option>
+        <option>Electric</option>
+      </select>
+
+      <div class="filter-row-numbers">
+        <input type="number" id="minPrice" placeholder="Min Price" />
+        <input type="number" id="maxPrice" placeholder="Max Price" />
+      </div>
+
+      <div class="filter-row-numbers">
+        <input type="number" id="yearFrom" placeholder="Year From" min="1900" max="2099" />
+        <input type="number" id="yearTo" placeholder="Year To" min="1900" max="2099" />
+      </div>
+
+      <div class="filter-actions">
+        <button class="btn-primary" id="applyFilters">Apply</button>
+        <button class="btn-secondary" id="resetFilters">Reset</button>
+      </div>
+    </div>
+  </div>
+    <div class="box">
+
+      <!-- Card 1 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://imgd-ct.aeplcdn.com/664x415/n/9j8absa_1459841.jpg?q=80" alt="2018 Honda Civic" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#2a2a2a,#121212)';">
+          <div class="badge">Used • Single Owner</div>
+          <div class="price-tag">₹17 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2018 Honda Civic LX</h3>
+          <div class="card-meta">
+            <span>68,000 km</span>
+            <span>•</span>
+            <span>Automatic</span>
+            <span>•</span>
+            <span>Petrol</span>
+          </div>
+          <div class="card-features">
+            <div class="feature">Air Conditioning</div>
+            <div class="feature">Bluetooth</div>
+            <div class="feature">Backup Camera</div>
+          </div>
+          <div class="card-actions">
+            <div class="price-large">₹17 lakh</div>
+            <div>
+              <button class="btn-secondary">Contact Seller</button>
+              <button class="btn-primary view-details-btn">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Converted placeholder → Card 2 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://imgd.aeplcdn.com/664x374/cw/ec/26588/Toyota-Corolla-Altis-Exterior-92974.jpg?wm=0&q=80" alt="2020 Toyota Corolla" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#292929,#0f0f0f)';">
+          <div class="badge">Certified Pre-Owned</div>
+          <div class="price-tag">₹13 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2020 Toyota Corolla SE</h3>
+          <div class="card-meta">
+            <span>42,000 km</span>
+            <span>•</span>
+            <span>CVT</span>
+            <span>•</span>
+            <span>Hybrid</span>
+          </div>
+          <div class="card-features">
+            <div class="feature">Heated Seats</div>
+            <div class="feature">Lane Assist</div>
+            <div class="feature">Apple CarPlay</div>
+          </div>
+          <div class="card-actions">
+            <div class="price-large">₹13 lakh</div>
+            <div>
+              <button class="btn-secondary">Contact Seller</button>
+              <button class="btn-primary view-details-btn">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Converted placeholder → Card 3 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://as2.ftcdn.net/jpg/05/08/77/63/1000_F_508776352_PN6on9z8DDTFFekOaEpkJiPll78O8IFI.jpg" alt="2017 Ford Mustang" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#2e2e2e,#0b0b0b)';">
+          <div class="badge">Sport • Low Mileage</div>
+          <div class="price-tag">₹80 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2017 Ford Mustang GT</h3>
+          <div class="card-meta">
+            <span>38,500 km</span>
+            <span>•</span>
+            <span>Manual</span>
+            <span>•</span>
+            <span>Petrol</span>
+          </div>
+          <div class="card-features">
+            <div class="feature">Sport Tuned</div>
+            <div class="feature">Premium Audio</div>
+            <div class="feature">Leather Seats</div>
+          </div>
+          <div class="card-actions">
+            <div class="price-large">₹80 lakh</div>
+            <div>
+              <button class="btn-secondary">Contact Seller</button>
+              <button class="btn-primary view-details-btn">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+
+
+      <!-- Additional cards: 4-23 -->
+
+      <!-- Card 4 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://stimg.cardekho.com/images/car-images/large/BMW/3-Series/7102/1576831899107/225_Alpine-White_fbfcf2.jpg?impolicy=resize&imwidth=420" alt="2019 BMW 320i" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#1f1f1f,#070707)';">
+          <div class="badge">Luxury • Low Mileage</div>
+          <div class="price-tag">₹30 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2019 BMW 320i</h3>
+          <div class="card-meta"><span>40,000 km</span><span>•</span><span>Automatic</span><span>•</span><span>Petrol</span></div>
+          <div class="card-features"><div class="feature">Leather</div><div class="feature">Sunroof</div><div class="feature">Navigation</div></div>
+          <div class="price-large">₹30 lakh</div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://imagecdnsa.zigwheels.ae/large/gallery/color/30/294/nissan-altima-color-809415.jpg" alt="2016 Nissan Altima" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#1b1b1b,#050505)';">
+          <div class="badge">Used</div>
+          <div class="price-tag">₹24 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2016 Nissan Altima</h3>
+          <div class="card-meta"><span>102,000 km</span><span>•</span><span>Automatic</span><span>•</span><span>Petrol</span></div>
+          <div class="card-features"><div class="feature">Cruise Control</div><div class="feature">Bluetooth</div></div>
+          <div class="price-large">₹24 lakh</div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://img.goodfon.com/wallpaper/big/6/49/hyundai-tucson-hunday-tuson-3043.webp" alt="2021 Hyundai Tucson" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#171717,#030303)';">
+          <div class="badge">Like New</div>
+          <div class="price-tag">₹24 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2021 Hyundai Tucson</h3>
+          <div class="card-meta"><span>18,500 km</span><span>•</span><span>Automatic</span><span>•</span><span>Petrol</span></div>
+          <div class="card-features"><div class="feature">Apple CarPlay</div><div class="feature">Adaptive Cruise</div></div>
+          <div class="price-large">₹24 lakh</div>
+        </div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://cars.usnews.com/static/images/Auto/izmo/Colors/ford_18focuselectric5ha3ra_oxfordwhite.jpg" alt="2015 Ford Focus" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#262626,#070707)';">
+          <div class="badge">Used</div>
+          <div class="price-tag">₹5 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2015 Ford Focus</h3>
+          <div class="card-meta"><span>130,000 km</span><span>•</span><span>Manual</span><span>•</span><span>Petrol</span></div>
+          <div class="card-features"><div class="feature">Fuel Efficient</div><div class="feature">Well Maintained</div></div>
+          <div class="price-large">₹5 lakh</div>
+        </div>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://stimg.cardekho.com/images/car-images/930x620/Kia/Seltos-2023/8709/1688466916189/227_Intense-Red_3e0c08.jpg?tr=w-420" alt="2022 Kia Seltos" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#1c1c1c,#030303)';">
+          <div class="badge">Certified</div>
+          <div class="price-tag">₹11 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2022 Kia Seltos</h3>
+          <div class="card-meta"><span>9,700 km</span><span>•</span><span>Automatic</span><span>•</span><span>Petrol</span></div>
+          <div class="card-features"><div class="feature">Warranty</div><div class="feature">Blind Spot</div></div>
+          <div class="price-large">₹11 lakh</div>
+        </div>
+      </div>
+
+      <!-- Card 9 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/22891/Chevrolet-Cruze-Left-Front-Three-Quarter-88561.jpg?v=201711021421&q=80" alt="2014 Chevrolet Cruze" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#2b2b2b,#0b0b0b)';">
+          <div class="badge">Used</div>
+          <div class="price-tag">₹5.5 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2014 Chevrolet Cruze</h3>
+          <div class="card-meta"><span>150,200 km</span><span>•</span><span>Automatic</span><span>•</span><span>Diesel</span></div>
+          <div class="card-features"><div class="feature">Economical</div><div class="feature">Great MPG</div></div>
+          <div class="price-large">₹5.5 lakh</div>
+        </div>
+      </div>
+
+      <!-- Card 10 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://i.pinimg.com/736x/43/cd/dc/43cddc0e5fce512d41df908d8c76c0da.jpg" alt="2013 Hyundai Elantra" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#2b2b2b,#0b0b0b)';">
+          <div class="badge">Used</div>
+          <div class="price-tag">₹8.5 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2013 Hyundai Elantra</h3>
+          <div class="card-meta"><span>175,000 km</span><span>•</span><span>Automatic</span><span>•</span><span>Petrol</span></div>
+          <div class="card-features"><div class="feature">Reliable</div></div>
+          <div class="price-large">₹8.5 lakh</div>
+        </div>
+      </div>
+
+      <!-- Card 11 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://cdni.autocarindia.com/ExtraImages/20141117023139_20141086205.jpg" alt="2018 Audi A4" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#181818,#020202)';">
+          <div class="badge">Luxury</div>
+          <div class="price-tag">₹25 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2018 Audi A4</h3>
+          <div class="card-meta"><span>55,000 km</span><span>•</span><span>Automatic</span><span>•</span><span>Petrol</span></div>
+          <div class="card-features"><div class="feature">Quattro</div><div class="feature">Leather</div></div>
+          <div class="price-large">₹25 lakh</div>
+        </div>
+      </div>
+
+      <!-- Card 12 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPi730silFzGCD3pxt88YXyd33S-NRkTmR_A&s" alt="2020 Mazda CX-5" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#111111,#050505)';">
+          <div class="badge">Certified</div>
+          <div class="price-tag">₹37 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2020 Mazda CX-5</h3>
+          <div class="card-meta"><span>30,500 km</span><span>•</span><span>Automatic</span><span>•</span><span>Petrol</span></div>
+          <div class="card-features"><div class="feature">Stylish</div><div class="feature">Safety Pack</div></div>
+          <div class="price-large">₹37 lakh</div>
+        </div>
+      </div>
+
+      <!-- Card 13 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://i.pinimg.com/736x/65/9f/44/659f44d0212c4020fd314494780e7244.jpg" alt="2012 Volkswagen Polo" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#2d2d2d,#090909)';">
+          <div class="badge">Used</div>
+          <div class="price-tag">₹6.5 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2012 Volkswagen Polo</h3>
+          <div class="card-meta"><span>160,000 km</span><span>•</span><span>Manual</span><span>•</span><span>Petrol</span></div>
+          <div class="card-features"><div class="feature">Compact</div><div class="feature">Economical</div></div>
+          <div class="price-large">₹6.5 lakh</div>
+        </div>
+      </div>
+
+      <!-- Card 14 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="data:image/jpeg;base64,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" alt="2017 Mercedes C-Class" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#151515,#020202)';">
+          <div class="badge">Luxury</div>
+          <div class="price-tag">₹37 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2017 Mercedes C300</h3>
+          <div class="card-meta"><span>62,000 km</span><span>•</span><span>Automatic</span><span>•</span><span>Petrol</span></div>
+          <div class="card-features"><div class="feature">Premium</div><div class="feature">Comfort</div></div>
+          <div class="price-large">₹37 lakh</div>
+        </div>
+      </div>
+
+      <!-- Card 15 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://i.pinimg.com/736x/33/95/ca/3395ca7d3b26ac1202d39315491af3c7.jpg" alt="2010 Toyota Prius" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#060606)';">
+          <div class="badge">Hybrid</div>
+          <div class="price-tag">₹32 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2010 Toyota Prius</h3>
+          <div class="card-meta"><span>185,000 km</span><span>•</span><span>Automatic</span><span>•</span><span>Hybrid</span></div>
+          <div class="card-features"><div class="feature">Hybrid</div><div class="feature">Eco</div></div>
+          <div class="price-large">₹32 lakh</div>
+        </div>
+      </div>
+
+      <!-- Card 16 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://stimg.cardekho.com/images/car-images/930x620/Tesla/Model-S/5252/1752499325710/Pearl-White-Multi-Coat_bdc0c5.jpg?tr=w-420" alt="2023 Tesla Model 3" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#000000,#000000)';">
+          <div class="badge">Electric</div>
+          <div class="price-tag">₹65 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2023 Tesla Model 3</h3>
+          <div class="card-meta"><span>5,800 km</span><span>•</span><span>Automatic</span><span>•</span><span>Electric</span></div>
+          <div class="card-features"><div class="feature">AutoPilot</div><div class="feature">Battery</div></div>
+          <div class="price-large">₹65 lakh</div>
+        </div>
+      </div>
+
+      <!-- Card 17 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://di-shared-assets.dealerinspire.com/legacy/rackspace/ldm-images/2019-honda-fit-ex.jpg" alt="2011 Honda Fit" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#2f2f2f,#080808)';">
+          <div class="badge">Used</div>
+          <div class="price-tag">₹5.5 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2011 Honda Fit</h3>
+          <div class="card-meta"><span>142,000 km</span><span>•</span><span>Manual</span><span>•</span><span>Petrol</span></div>
+          <div class="card-features"><div class="feature">Compact</div><div class="feature">Reliable</div></div>
+          <div class="price-large">₹5.5 lakh</div>
+        </div>
+      </div>
+
+      <!-- Card 18 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://i.pinimg.com/736x/d3/d9/38/d3d93872615c461b46f99590c355dfbb.jpg" alt="2018 Subaru Outback" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#151515,#020202)';">
+          <div class="badge">AWD</div>
+          <div class="price-tag">₹45 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2018 Subaru Outback</h3>
+          <div class="card-meta"><span>72,000 km</span><span>•</span><span>Automatic</span><span>•</span><span>Petrol</span></div>
+          <div class="card-features"><div class="feature">AWD</div><div class="feature">Roof Rack</div></div>
+          <div class="price-large">₹45 lakh</div>
+        </div>
+      </div>
+
+      <!-- Card 19 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://www.shutterstock.com/image-illustration/tokio-japan-july-26-2022-260nw-2248074475.jpg" alt="2019 Lexus RX" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#121212,#020202)';">
+          <div class="badge">Luxury</div>
+          <div class="price-tag">₹70 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2019 Lexus RX</h3>
+          <div class="card-meta"><span>48,500 km</span><span>•</span><span>Automatic</span><span>•</span><span>Hybrid</span></div>
+          <div class="card-features"><div class="feature">Comfort</div><div class="feature">Safety</div></div>
+          <div class="price-large">₹70 lakh</div>
+        </div>
+      </div>
+
+      <!-- Card 20 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://imgd.aeplcdn.com/664x374/cw/ec/34253/Mitsubishi-Outlander-Exterior-130062.jpg?wm=0&q=80" alt="2015 Mitsubishi Outlander" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#1d1d1d,#050505)';">
+          <div class="badge">Used</div>
+          <div class="price-tag">₹17 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2015 Mitsubishi Outlander</h3>
+          <div class="card-meta"><span>98,600 km</span><span>•</span><span>Automatic</span><span>•</span><span>Petrol</span></div>
+          <div class="card-features"><div class="feature">7-Seater</div><div class="feature">Family</div></div>
+          <div class="price-large">₹17 lakh</div>
+        </div>
+      </div>
+
+      <!-- Card 21 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://stimg.cardekho.com/images/carexteriorimages/930x620/Renault/Renault-Duster-2012-2015/4446/front-left-side-47.jpg?imwidth=420&impolicy=resize" alt="2016 Subaru Impreza" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#101010,#030303)';">
+          <div class="badge">Used</div>
+          <div class="price-tag">₹28 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2016 Subaru Impreza</h3>
+          <div class="card-meta"><span>88,000 km</span><span>•</span><span>Automatic</span><span>•</span><span>Petrol</span></div>
+          <div class="card-features"><div class="feature">Safe</div><div class="feature">AWD</div></div>
+          <div class="price-large">₹28 lakh</div>
+        </div>
+      </div>
+
+      <!-- Card 22 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://stimg.cardekho.com/images/carexteriorimages/930x620/Renault/Renault-Duster-2012-2015/4446/front-left-side-47.jpg?imwidth=420&impolicy=resize" alt="2018 Renault Duster" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#202020,#020202)';">
+          <div class="badge">Used</div>
+          <div class="price-tag">₹7.5 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2018 Renault Duster</h3>
+          <div class="card-meta"><span>110,000 km</span><span>•</span><span>Manual</span><span>•</span><span>Diesel</span></div>
+          <div class="card-features"><div class="feature">Rugged</div><div class="feature">SUV</div></div>
+          <div class="price-large">₹7.5 lakh</div>
+        </div>
+      </div>
+
+      <!-- Card 23 -->
+      <div class="card">
+        <div class="card-image">
+          <img src="https://stimg2.cardekho.com/images/carNewsimages/userimages/16886/Fiat.jpg" alt="2014 Fiat Punto" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#232323,#0f0f0f)';">
+          <div class="badge">Used</div>
+          <div class="price-tag">₹3.25 lakh</div>
+        </div>
+        <div class="card-content">
+          <h3>2014 Fiat Punto</h3>
+          <div class="card-meta"><span>165,000 km</span><span>•</span><span>Manual</span><span>•</span><span>Petrol</span></div>
+          <div class="card-features"><div class="feature">Compact</div><div class="feature">City</div></div>
+          <div class="price-large">₹3.25 lakh</div>
+        </div>
+      </div>
+
+    </div>
+</main>
+
+<!-- Details modal -->
+<div id="detailsModal" class="modal-overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" aria-label="Close">✕</button>
+    <div class="modal-image"><img src="" alt=""></div>
+    <div class="modal-body">
+      <h2 class="modal-title"></h2>
+      <div class="modal-meta"></div>
+      <div class="modal-features"></div>
+      <p class="modal-price"></p>
+      <div class="modal-actions">
+        <button class="btn-primary">Contact Seller</button>
+        <button class="btn-secondary modal-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    const cards = Array.from(document.querySelectorAll('.box .card'));
+    const search = document.getElementById('searchInput');
+    const make = document.getElementById('makeFilter');
+    const trans = document.getElementById('transFilter');
+    const minPrice = document.getElementById('minPrice');
+    const maxPrice = document.getElementById('maxPrice');
+    const yearFrom = document.getElementById('yearFrom');
+    const yearTo = document.getElementById('yearTo');
+    const fuel = document.getElementById('fuelFilter');
+    const applyBtn = document.getElementById('applyFilters');
+    const resetBtn = document.getElementById('resetFilters');
+
+    // Convert displayed USD ($) to INR (₹) for all existing cards
+    document.querySelectorAll('.price-tag, .price-large').forEach(el => {
+      if(el && typeof el.textContent === 'string') el.textContent = el.textContent.replace(/\$/g, '₹');
+    });
+
+    // Auto-populate filter selects from existing cards (makes, transmission, fuel)
+    function populateFilters(){
+      const makeSet = new Set();
+      const transSet = new Set();
+      const fuelSet = new Set();
+
+      cards.forEach(card => {
+        const title = (card.querySelector('h3')?.innerText||'').trim();
+        const parts = title.split(/\s+/);
+        let make = '';
+        if(parts[0] && parts[0].match(/^(19|20)\d{2}$/) && parts.length > 1) make = parts[1];
+        else if(parts.length > 0) make = parts[0];
+        if(make) makeSet.add(make.trim());
+
+        const meta = (card.querySelector('.card-meta')?.innerText||'');
+        ['Automatic','Manual','CVT'].forEach(t => { if(meta.includes(t)) transSet.add(t); });
+        ['Petrol','Diesel','Hybrid','Electric'].forEach(f => { if(meta.includes(f)) fuelSet.add(f); });
+      });
+
+      function populateSelect(selectEl, set){
+        if(!selectEl) return;
+        const firstText = selectEl.options[0]?.text || 'All';
+        const currentVal = selectEl.value || '';
+        selectEl.innerHTML = '<option value="">'+firstText+'</option>';
+        Array.from(set).sort().forEach(item => {
+          const opt = document.createElement('option'); opt.value = item; opt.textContent = item; selectEl.appendChild(opt);
+        });
+        // restore previous selection if still available
+        try{ selectEl.value = currentVal; }catch(e){}
+      }
+
+      populateSelect(make, makeSet);
+      populateSelect(trans, transSet);
+      populateSelect(fuel, fuelSet);
+    }
+
+    populateFilters();
+
+    function parsePrice(str){ return Number((str||'').replace(/[^\d.-]/g,'')) || 0; }
+    function extractYear(title){ const m = title.match(/(19|20)\d{2}/); return m? Number(m[0]) : NaN; }
+
+    function runFilter(){
+      const q = (search.value||'').toLowerCase().trim();
+      const mk = (make.value||'').toLowerCase().trim();
+      const tr = (trans.value||'').toLowerCase().trim();
+      const minP = Number(minPrice.value) || 0;
+      const maxP = Number(maxPrice.value) || Infinity;
+      const yFrom = Number(yearFrom.value) || -Infinity;
+      const yTo = Number(yearTo.value) || Infinity;
+      const fuelVal = (fuel.value||'').toLowerCase().trim();
+
+      cards.forEach(card => {
+        const title = (card.querySelector('h3')?.innerText||'').toLowerCase();
+        const meta = (card.querySelector('.card-meta')?.innerText||'').toLowerCase();
+        const priceStr = card.querySelector('.price-large')?.innerText || card.querySelector('.price-tag')?.innerText || '';
+        const price = parsePrice(priceStr);
+        const year = extractYear(title);
+
+        const matchesQ = !q || title.includes(q) || meta.includes(q);
+        const matchesMk = !mk || title.includes(mk) || meta.includes(mk);
+        const matchesTr = !tr || meta.includes(tr);
+        const matchesFuel = !fuelVal || meta.includes(fuelVal);
+        const matchesPrice = price >= minP && price <= maxP;
+        const matchesYear = (isNaN(year) ? true : (year >= yFrom && year <= yTo));
+
+        card.style.display = (matchesQ && matchesMk && matchesTr && matchesFuel && matchesPrice && matchesYear) ? '' : 'none';
+      });
+    }
+
+    applyBtn?.addEventListener('click', runFilter);
+    resetBtn?.addEventListener('click', function(){ search.value=''; make.value=''; trans.value=''; minPrice.value=''; maxPrice.value=''; yearFrom.value=''; yearTo.value=''; fuel.value=''; runFilter(); });
+    search?.addEventListener('input', runFilter);
+    make?.addEventListener('change', runFilter);
+    trans?.addEventListener('change', runFilter);
+    minPrice?.addEventListener('input', runFilter);
+    maxPrice?.addEventListener('input', runFilter);
+    yearFrom?.addEventListener('input', runFilter);
+    yearTo?.addEventListener('input', runFilter);
+    fuel?.addEventListener('change', runFilter);
+
+    // Modal behavior
+    const modalOverlay = document.getElementById('detailsModal');
+    const modalImage = modalOverlay?.querySelector('.modal-image img');
+    const modalTitle = modalOverlay?.querySelector('.modal-title');
+    const modalMeta = modalOverlay?.querySelector('.modal-meta');
+    const modalFeatures = modalOverlay?.querySelector('.modal-features');
+    const modalPrice = modalOverlay?.querySelector('.modal-price');
+
+    function openModal(card){
+      modalImage.src = card.querySelector('.card-image img')?.src || '';
+      modalTitle.textContent = card.querySelector('h3')?.innerText || '';
+      modalMeta.textContent = card.querySelector('.card-meta')?.innerText || '';
+      modalFeatures.innerHTML = card.querySelector('.card-features')?.innerHTML || '';
+      modalPrice.textContent = card.querySelector('.price-large')?.innerText || card.querySelector('.price-tag')?.innerText || '';
+      modalOverlay.classList.add('open'); document.body.style.overflow = 'hidden';
+    }
+    function closeModal(){ modalOverlay.classList.remove('open'); document.body.style.overflow = ''; }
+
+    document.addEventListener('click', function(e){
+      if(e.target.matches('.view-details-btn')){ const card = e.target.closest('.card'); if(card) openModal(card); }
+      if(e.target.matches('.modal-close') || e.target.matches('.modal-close-btn') || e.target === modalOverlay){ closeModal(); }
+    });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ if(modalOverlay?.classList.contains('open')) closeModal(); } });
+
+    cards.forEach(card => {
+      const cardContent = card.querySelector('.card-content');
+      const priceLarge = cardContent.querySelector('.price-large');
+      if (!cardContent.querySelector('.card-actions')) {
+        const cardActions = document.createElement('div');
+        cardActions.className = 'card-actions';
+        const buttonsDiv = document.createElement('div');
+        const contactBtn = document.createElement('button');
+        contactBtn.className = 'btn-secondary';
+        contactBtn.textContent = 'Contact Seller';
+        const viewBtn = document.createElement('button');
+        viewBtn.className = 'btn-primary view-details-btn';
+        viewBtn.textContent = 'View Details';
+        buttonsDiv.appendChild(contactBtn);
+        buttonsDiv.appendChild(viewBtn);
+        cardActions.appendChild(priceLarge);
+        cardActions.appendChild(buttonsDiv);
+        cardContent.appendChild(cardActions);
+      }
+    });
+
+  });
+
+  
+</script>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-columns">
+      <div class="footer-column">
+        <img src="photos and logos/car-logo.png" alt="Car Verse Logo" class="footer-logo" onerror="this.style.display='none'">
+        <p class="muted">Premium certified used cars. Schedule a test drive or visit our showroom today.</p>
+      </div>
+      <div class="footer-column">
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a href="tel:+919876543210">Call: +91 98765 43210</a></li>
+          <li><a href="mailto:info@carverse.com">Email: info@carverse.com</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Car+Verse" target="_blank" rel="noopener">Directions</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Buyer's Info</h4>
+        <ul class="footer-links">
+          <li><a href="#">200-Point Inspection</a></li>
+          <li><a href="#">Financing Options</a></li>
+          <li><a href="#">Returns & Warranty</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Follow Us</h4>
+        <div class="social-icons" aria-label="Social links">
+          <a href="#" aria-label="Facebook">🔵 Facebook</a>
+          <a href="#" aria-label="Instagram">🟣 Instagram</a>
+          <a href="#" aria-label="Twitter">🔷 Twitter</a>
+          <a href="#" aria-label="YouTube">🔴 YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <small>© 2026 Car Verse. All rights reserved.</small>
+      <small>Designed by Car Verse Team</small>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
